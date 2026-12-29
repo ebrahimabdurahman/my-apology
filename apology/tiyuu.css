@@ -1,0 +1,189 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+    overflow-x: hidden;
+    padding: 25px;
+}
+
+/* Main boxes */
+
+.login-box, .love-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(255,255,255,0.94);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(120, 0, 50, 0.25);
+    animation: appear 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.heart-icon {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+}
+
+h1 {
+    color: #d6336c;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #e84373;
+    margin: 20px 0;
+}
+
+p {
+    color: #555;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ff9bb8;
+    border-radius: 12px;
+    outline: none;
+    margin: 15px 0;
+    font-size: 16px;
+    text-align: center;
+}
+
+input:focus {
+    border-color: #d6336c;
+}
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #e84373, #ff758c);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 8px;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 20px #ff9bb8;
+}
+
+#error {
+    color: red;
+    font-size: 14px;
+}
+
+small {
+    color: #999;
+}
+
+/* Love message */
+
+.big-heart {
+    font-size: 75px;
+    animation: heartbeat 1.3s infinite;
+}
+
+.message {
+    color: #555;
+    font-size: 16px;
+    line-height: 2;
+    white-space: pre-line;
+    text-align: center;
+}
+
+.question {
+    font-size: 21px;
+}
+
+.hug {
+    background: linear-gradient(45deg, #a855f7, #ec4899);
+}
+
+footer {
+    margin-top: 30px;
+    color: #d6336c;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive */
+
+@media(max-width: 600px) {
+    .login-box, .love-box {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+}
